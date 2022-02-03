@@ -34,7 +34,7 @@
   </tr>
   <tr>
     <td align="center">Geode</td>
-    <td align="center">C#<br>Visual Basic</td>
+    <td align="center">C#<br>Visual&nbsp;Basic</td>
     <td align="center"><a href="https://github.com/ArachisH">ArachisH</a><br>
         <a href="https://github.com/LilithRainbows">LilithRainbows</a></td>
     <td align="center"><a href="https://github.com/LilithRainbows/Geode">https://github.com/LilithRainbows/Geode</a></td>
