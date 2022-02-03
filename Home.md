@@ -4,7 +4,7 @@
 <thead>
   <tr>
     <th>Name</th>
-    <th>Language</th>
+    <th>Language(s)</th>
     <th>Developer(s)</th>
     <th>Github repository</th>
     <th>Extension creation guide</th>
