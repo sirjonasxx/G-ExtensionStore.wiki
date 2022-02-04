@@ -10,7 +10,7 @@
     * [Creating your controller class](#creating-your-controller-class)
     * [Creating your `FXML` file](#creating-your-fxml-file)
     * [Creating your launcher class](#creating-your-launcher-class)
-* [Running your extension from your IDE](#running-your-extension-from-your-ide)
+* [Running the extension from your IDE](#running-the-extension-from-your-ide)
 * [Intercepting and/or sending packets](#intercepting-andor-sending-packets)
 * [Included parsers](#included-parsers)
 
@@ -452,7 +452,7 @@ public class ExampleExtensionLauncher extends ExtensionFormCreator {
 
 Now you have your base all set up.
 
-# Running your extension from your IDE
+# Running the extension from your IDE
 Your extension class (or launcher class for a GUI extension) has a main method, this method will be used to run your extension.
 
 1. Creating a run configuration for your main class, right click the file containing your main method and click `Modify Run Configuration...` under `More Run/Debug`
@@ -494,9 +494,68 @@ Your extension class (or launcher class for a GUI extension) has a main method, 
 > Note: GUI extensions will have a play button displayed at the right side, clicking this will open the GUI you created.
 
 # Intercepting and/or sending packets
-// TODO
+Currently your extension doesn't do anything, to make it do something we have to intercept and/or send packets
 
-# Intercepting and/or sending packets
-// TODO
+## Intercepting packets
+
+1. To intercept a packet we permanently add a listener, adding these listeners should only happen once when the extension first gets launched. To do this the Extension class has an `initExtension` method which we will override in our own extension, to do so add the following method to your extension class (or controller class in case of GUI extensions).
+
+```java
+@Override
+protected void initExtension() {
+    ...
+}
+```
+every listener
+
+2. Create a method which has exactly one parameter `HMessage hMessage`, this method will be called when the required packet passes by:
+
+```java
+private void onPacket(HMessage hMessage) {
+    HPacket packet = hMessage.getPacket();
+    ...
+}
+```
+
+3. Link the created method to the packet header, name or hash or intercept every packet in the `initExtension` method.
+
+- Intercept every packet going to the client
+
+```java
+@Override
+protected void initExtension() {
+    ...
+    intercept(HDirection.TOCLIENT, this::onPacket());
+    ...
+}
+```
+
+- Intercept a packet with a specific header ID, in the example we're intercepting the packet with id 100 being send to the server
+
+```java
+@Override
+protected void initExtension() {
+    ...
+    intercept(HDirection.TOSERVER, 100, this::onPacket());
+    ...
+}
+```
+
+> Note: If you are planning to add your extension to the Extension Store, you're required to not intercept packets by ID but by name or hash
+
+- Intercept a packet with a specific header name, in the example we're intercepting the packet with the name `Chat` going to the client.
+
+```java
+@Override
+protected void initExtension() {
+    ...
+    intercept(HDirection.TOSERVER, "Chat", this::onPacket());
+    ...
+}
+```
 
 # Included parsers
+// TODO
+
+# Build in listeners
+// TODO
