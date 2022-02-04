@@ -16,7 +16,7 @@
     <td align="center">Java</td>
     <td align="center"><a href="https://github.com/sirjonasxx">sirjonasxx</a></td>
     <td align="center"><a href="https://github.com/sirjonasxx/G-Earth">https://github.com/sirjonasxx/G-Earth</a></td>
-    <td align="center"><a href="">TBD</a></td>
+    <td align="center"><a href="https://github.com/sirjonasxx/G-ExtensionStore/wiki/Native-Extension">Guide</a></td>
   </tr>
   <tr>
     <td align="center">G&#8209;Python</td>
