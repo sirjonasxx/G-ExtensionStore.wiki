@@ -7,6 +7,10 @@
 * [Creating your extension base](#creating-your-extension-base)
   * [Creating a console extension](#creating-a-console-extension)
   * [Creating a GUI extension](#creating-a-gui-extension)
+    * [Creating your controller class](#creating-your-controller-class)
+    * [Creating your `FXML` file](#creating-your-fxml-file)
+    * [Creating your launcher class](#creating-your-launcher-class)
+* [Running your extension from your IDE](#running-your-extension-from-your-ide)
 * [Intercepting and/or sending packets](#intercepting-andor-sending-packets)
 
 # Development environment
@@ -204,7 +208,7 @@ public class ExampleExtension extends Extension {
     }
 }
 ```
-Your base is now all set up, to learn how to intercept and/or send packets jump to the ["Intercepting and/or sending packets"](#intercepting-andor-sending-packets) section
+Your base is now all set up, to test if your base works you can jump to the ["Running your extension from your IDE"](#running-your-extension-from-your-ide) section.
 
 ***
 
@@ -349,10 +353,144 @@ public class ExampleExtension extends ExtensionForm {
 
 ### Creating your Launcher class
 
-1. 
+1. Create a new Java class in the `main/java` folder and give it a name preferably ending in Launcher
 
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/74211155/152543910-76d94878-a729-4587-aca9-edabf87e22d8.png" width=702.5>
+  <img src="https://user-images.githubusercontent.com/74211155/152544829-7124dd6e-4109-4077-bdb3-517fd81c5a12.png" width=333.5>
+</p>
 
-Now you have you base all set up.
+2. Make the class extend the `ExtensionFormCreator` class by adding `extends ExtensionFormCreator` behind the `public class ExampleExtensionLauncher` declaration
+
+```java
+public class ExampleExtensionLauncher extends ExtensionFormCreator {
+```
+
+3. Add the following method to your Launcher class'
+
+```java
+@Override
+public ExtensionForm createForm(Stage primaryStage) throws Exception {
+    FXMLLoader loader = new FXMLLoader(getClass().getResource("ExampleExtension.fxml")); // Change fxml filename to correct name
+    Parent root = loader.load();
+
+    primaryStage.setTitle("Example Extension"); // Change window title to the name of your extension
+    primaryStage.setScene(new Scene(root));
+    primaryStage.getScene().getStylesheets().add(GEarthController.class.getResource("/gearth/themes/G-Earth/styling.css").toExternalForm());
+    primaryStage.getIcons().add(new Image(Main.class.getResourceAsStream("/gearth/themes/G-Earth/logoSmall.png"))); // Change this line if you want a custom icon
+
+    primaryStage.setResizable(false);
+    primaryStage.sizeToScene();
+
+    return loader.getController();
+}
+```
+
+> Note 1: Make sure to change the name of the FXML file and the window title to match your extension <br>
+> Note 2: If you want a custom icon for your extension place a PNG version of your icon in the `main/resources` folder and replace `Main.class.getResourceAsStream("/gearth/themes/G-Earth/logoSmall.png")` by `this.getClass().getResourceAsStream("<filename>")` with the name of your PNG instead of `<filename>`
+
+4. Add a main method to your Launcher class
+
+```java
+public static void main(String[] args) {
+    runExtensionForm(args, ExampleExtensionLauncher.class);
+}
+```
+
+> Note: make sure the class given as the second parameter of the `runExtensionForm` method matches your Launcher class
+
+5. In case your IDE hasn't done it for you yet make sure these imports are present at the top of your Launcher class file
+
+```java
+import gearth.Main;
+import gearth.extensions.ExtensionForm;
+import gearth.extensions.ExtensionFormCreator;
+import gearth.ui.GEarthController;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.image.Image;
+import javafx.stage.Stage;
+```
+
+Now your Launcher class file should look like this:
+```java
+import gearth.Main;
+import gearth.extensions.ExtensionForm;
+import gearth.extensions.ExtensionFormCreator;
+import gearth.ui.GEarthController;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.image.Image;
+import javafx.stage.Stage;
+
+public class ExampleExtensionLauncher extends ExtensionFormCreator {
+    @Override
+    public ExtensionForm createForm(Stage primaryStage) throws Exception {
+
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("ExampleExtension.fxml"));
+        Parent root = loader.load();
+
+        primaryStage.setTitle("Example Extension");
+        primaryStage.setScene(new Scene(root));
+        primaryStage.getScene().getStylesheets().add(GEarthController.class.getResource("/gearth/themes/G-Earth/styling.css").toExternalForm());
+        primaryStage.getIcons().add(new Image(Main.class.getResourceAsStream("/gearth/themes/G-Earth/logoSmall.png")));
+
+        primaryStage.setResizable(false);
+        primaryStage.sizeToScene();
+
+        return loader.getController();
+    }
+
+    public static void main(String[] args) {
+        runExtensionForm(args, ExampleExtensionLauncher.class);
+    }
+}
+```
+
+Now you have your base all set up.
+
+# Running your extension from your IDE
+Your extension class (or launcher class for a GUI extension) has a main method, this method will be used to run your extension.
+
+1. Creating a run configuration for your main class, right click the file containing your main method and click `Modify Run Configuration...` under `More Run/Debug`
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/74211155/152548560-1577d886-c599-45d1-a94f-2a677d76ab00.png" width=727>
+</p>
+
+2. Put `-p 9092` in the `Program arguments` field, then click `Apply` and `OK`
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/74211155/152549946-36d7f2ad-2810-47d5-9917-2f1c0318711c.png" width=631.5>
+</p>
+
+> Note: 9092 is the basic port G-Earth runs its extension socket on, if this port is already occupied G-Earth uses another port, you can find the correct port in the bottom left corner of the Extensions tab in G-Earth.
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/74211155/152550411-719ce302-1d3c-4f8c-95b7-b69006d25f57.png" width=153>
+</p>
+
+3. Now you can find a play button in the top right corner of your IDE, clicking this play button will run your extension.
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/74211155/152550740-2a702270-175f-4c3c-a012-d94f725f6edb.png" width=423>
+</p>
+
+4. The first time running your extension G-Earth will ask you to confirm the connection, check the `Remember my choice` checkbox and click `Yes`
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/74211155/152551032-37da5c5d-7340-4543-a1cd-433fa4a2e3a2.png" width=422>
+</p>
+
+5. The extension should now be connected to G-Earth and be shown in the Extensions tab
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/74211155/152551362-b6181293-acd8-4407-9351-bad112709879.png" width=620>
+</p>
+
+> Note: GUI extensions will have a play button displayed at the right side, clicking this will open the GUI you created.
 
 # Intercepting and/or sending packets
 // TODO
