@@ -12,6 +12,7 @@
     * [Creating your launcher class](#creating-your-launcher-class)
 * [Running your extension from your IDE](#running-your-extension-from-your-ide)
 * [Intercepting and/or sending packets](#intercepting-andor-sending-packets)
+* [Included parsers](#included-parsers)
 
 # Development environment
 Any IDE with Java support can be used to create a G-Earth extension using the G-Earth Native Extension framework, for this guide we'll be using IntelliJ.
@@ -494,3 +495,8 @@ Your extension class (or launcher class for a GUI extension) has a main method, 
 
 # Intercepting and/or sending packets
 // TODO
+
+# Intercepting and/or sending packets
+// TODO
+
+# Included parsers
