@@ -12,21 +12,21 @@
 </thead>
 <tbody>
   <tr>
-    <td align="center">G-Earth (Native)</td>
+    <td align="center">G&#8209;Earth (Native)</td>
     <td align="center">Java</td>
     <td align="center"><a href="https://github.com/sirjonasxx">sirjonasxx</a></td>
     <td align="center"><a href="https://github.com/sirjonasxx/G-Earth">https://github.com/sirjonasxx/G-Earth</a></td>
     <td align="center"><a href="">TBD</a></td>
   </tr>
   <tr>
-    <td align="center">G-Python</td>
+    <td align="center">G&#8209;Python</td>
     <td align="center">Python</td>
     <td align="center"><a href="https://github.com/sirjonasxx">sirjonasxx</a></td>
     <td align="center"><a href="https://github.com/sirjonasxx/G-Python">https://github.com/sirjonasxx/G-Python</a></td>
     <td align="center"><a href="">TBD</a></td>
   </tr>
   <tr>
-    <td align="center">G-Node</td>
+    <td align="center">G&#8209;Node</td>
     <td align="center">Node.js</td>
     <td align="center"><a href="https://github.com/WiredSpast">WiredSpast</a></td>
     <td align="center"><a href="https://github.com/WiredSpast/G-Node">https://github.com/WiredSpast/G-Node</a></td>
