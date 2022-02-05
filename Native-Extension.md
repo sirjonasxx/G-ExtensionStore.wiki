@@ -209,7 +209,7 @@ public class ExampleExtension extends Extension {
     }
 }
 ```
-Your base is now all set up, to test if your base works you can jump to the ["Running your extension from your IDE"](#running-your-extension-from-your-ide) section.
+Your base is now all set up, to test if your base works you can jump to the ["Running your extension from your IDE"](#running-the-extension-from-your-ide) section.
 
 ***
 
