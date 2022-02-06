@@ -58,7 +58,7 @@ IntelliJ will generate the following project files for you
   <img src="https://user-images.githubusercontent.com/74211155/152444966-60da0179-af4f-458a-a2ec-71aef4790e8e.png" width=384>
 </p>
 
-3. Copy the following Maven command an paste it into the window that opened after clicking the <img src="https://user-images.githubusercontent.com/74211155/152445193-1d684b97-6e88-4eb7-b1ee-d52a58681220.png" width=26> icon and press enter to run it
+3. Copy the following Maven command and paste it into the window that opened after clicking the <img src="https://user-images.githubusercontent.com/74211155/152445193-1d684b97-6e88-4eb7-b1ee-d52a58681220.png" width=26> icon and press enter to run it
 ```css
 mvn install:install-file -Dfile=G-Earth.jar -DgroupId=G-Earth -DartifactId=G-Earth -Dversion=1.5.1 -Dpackaging=jar
 ```
@@ -67,7 +67,7 @@ mvn install:install-file -Dfile=G-Earth.jar -DgroupId=G-Earth -DartifactId=G-Ear
   <img src="https://user-images.githubusercontent.com/74211155/152516639-75c50089-b458-4cff-a551-72b8d0392a0e.png" width=678>
 </p>
 
-> Note 1: The `mvn` part of the command is already present in the window, make sure not to put it in double<br>
+> Note 1: The `mvn` part of the command is already present in the window, make sure not to put it in twice<br>
 > Note 2: Make sure to change the `-DVersion` value if you happen to be installing a different version of the G-Earth.jar
 
 4. Now you can delete the `G-Earth.jar` file from your project
@@ -96,7 +96,7 @@ One of the generated files is the `pom.xml` file which should currently contain 
 </project>
 ```
 
-1. To add G-Earth as a dependency, add the following under the `<properties>...</properties>` part of your `pom` file
+1. Add G-Earth as a dependency by adding the following under the `<properties>...</properties>` part of your `pom` file
 ```xml
 <dependencies>
     <dependency>
@@ -139,9 +139,9 @@ You're `pom` file should now look like this:
 ***
 
 # Creating your extension base
-The Native Extension framework allows you to create two types of extensions, console extensions and GUI extensions.
+The Native Extension framework allows you to create two types of extension, console extensions and GUI extensions.
 
-> Note: The next section will focus on the setup of a console extension, if you want to setup a GUI extension [you can jump over this section](#creating-a-gui-extension).
+> Note: The next section will focus on the setup of a console extension, if you want to setup a GUI extension you can [jump over this section](#creating-a-gui-extension).
 
 ## Creating a console extension
 1. Create a new `Java Class` file in the `main/java` folder and name it after your extension, in my case `ExampleExtension`
@@ -151,7 +151,7 @@ The Native Extension framework allows you to create two types of extensions, con
   <img src="https://user-images.githubusercontent.com/74211155/152519972-c3569856-057c-44df-af5f-1c351872ce09.png" width=335>
 </p>
 
-2. Adding the `ExtensionInfo` annotation, place the following right above the `public class` declaration in the file you just created and change the values to match your extension
+2. Add the `ExtensionInfo` annotation by placing the following right above the `public class` declaration in the file you just created and change the values to match your extension
 ```java
 @ExtensionInfo(
         Title = "Example extension",
@@ -166,14 +166,14 @@ The Native Extension framework allows you to create two types of extensions, con
 public class ExampleExtension extends Extension {
 ```
 
-4. Add a constructor to your class which matches the `super` class, add in the following between the `{ }`
+4. Add a constructor to your class which matches the `super` class
 ```java
 public ExampleExtension(String[] args) {
     super(args);
 }
 ```
 
-5. Add a main method to your file, this will allow you to run your extension
+5. Add the following main method to your file, this will allow you to run your extension
 ```java
 public static void main(String[] args) {
     new ExampleExtension(args).run();
@@ -214,10 +214,10 @@ Your base is now all set up, to test if your base works you can jump to the ["Ru
 ***
 
 ## Creating a GUI extension
-A GUI extension requires a minimum of 3 files
+A GUI extension requires a base of 3 files
 * [Controller class](#creating-your-controller-class)
 * [FXML file](#creating-your-fxml-file)
-* [Extension form launcher class](#creating-your-launcher-class)
+* [Launcher class](#creating-your-launcher-class)
 
 ### Creating your controller class
 1. Create a new `Java Class` file in the `main/java` folder and name it after your extension, in my case `ExampleExtension`
@@ -227,7 +227,7 @@ A GUI extension requires a minimum of 3 files
 <img src="https://user-images.githubusercontent.com/74211155/152519972-c3569856-057c-44df-af5f-1c351872ce09.png" width=335>
 </p>
 
-2. Adding the `ExtensionInfo` annotation, place the following right above the `public class` declaration in the file you just created and change the values to match your extension
+2. Add the `ExtensionInfo` annotation by placing the following right above the `public class` declaration in the file you just created and change the values to match your extension
 ```java
 @ExtensionInfo(
         Title = "Example extension",
@@ -247,8 +247,6 @@ public class ExampleExtension extends ExtensionForm {
 import gearth.extensions.ExtensionForm;
 import gearth.extensions.ExtensionInfo;
 ```
-
-> Note: Make sure to change `ExampleExtension` in step 4 and 5 to the name of your class file
 
 Your controller class should now look like this:
 ```java
@@ -274,7 +272,7 @@ public class ExampleExtension extends ExtensionForm {
 <img src="https://user-images.githubusercontent.com/74211155/152535252-d104c55e-9ed1-41a3-a447-01de1eedcf71.png" width=725>
 </p>
 
-2. Correct the `fx:controller` value, the created file will already contain a base, in this base you will find the value `fx:controller` replace this value by the name of your controller class (Leave out the `.java`)
+2. The created file will already contain a base, in this base you will find the value `fx:controller` replace this value by the name of your controller class (Leave out the `.java`)
 
 Afterwards your file should look like this:
 
@@ -309,7 +307,7 @@ Afterwards your file should look like this:
 
 ##### Adding a clicklistener to a button
 
-1. Add a clicklistener method to your controller class
+1. Add a public clicklistener method to your controller class which has exactly one parameter `ActionEvent event` and returns `void`
 
 ```java
 public class ExampleExtension extends ExtensionForm {
@@ -367,7 +365,7 @@ public class ExampleExtension extends ExtensionForm {
 public class ExampleExtensionLauncher extends ExtensionFormCreator {
 ```
 
-3. Add the following method to your Launcher class'
+3. Add the following method to your Launcher class, this method will load in the `FXML` file and create the window which will be display your GUI
 
 ```java
 @Override
@@ -390,7 +388,7 @@ public ExtensionForm createForm(Stage primaryStage) throws Exception {
 > Note 1: Make sure to change the name of the FXML file and the window title to match your extension <br>
 > Note 2: If you want a custom icon for your extension place a PNG version of your icon in the `main/resources` folder and replace `Main.class.getResourceAsStream("/gearth/themes/G-Earth/logoSmall.png")` by `this.getClass().getResourceAsStream("<filename>")` with the name of your PNG instead of `<filename>`
 
-4. Add a main method to your Launcher class
+4. Add the following main method to your Launcher class, this main method will be used to run your extension
 
 ```java
 public static void main(String[] args) {
@@ -398,7 +396,7 @@ public static void main(String[] args) {
 }
 ```
 
-> Note: make sure the class given as the second parameter of the `runExtensionForm` method matches your Launcher class
+> Note: make sure the class given as the second parameter of the `runExtensionForm` method matches your launcher class
 
 5. In case your IDE hasn't done it for you yet make sure these imports are present at the top of your Launcher class file
 
@@ -455,7 +453,7 @@ Now you have your base all set up.
 # Running the extension from your IDE
 Your extension class (or launcher class for a GUI extension) has a main method, this method will be used to run your extension.
 
-1. Creating a run configuration for your main class, right click the file containing your main method and click `Modify Run Configuration...` under `More Run/Debug`
+1. Create a run configuration for your main class by right clicking the file containing your main method and click `Modify Run Configuration...` under `More Run/Debug`
 
 <p align="center">
   <img src="https://user-images.githubusercontent.com/74211155/152548560-1577d886-c599-45d1-a94f-2a677d76ab00.png" width=727>
@@ -497,16 +495,19 @@ Your extension class (or launcher class for a GUI extension) has a main method, 
 Currently your extension doesn't do anything, to make it do something we have to intercept and/or send packets
 
 ## Intercepting packets
+To intercept a packet we permanently add a listener, adding these listeners should only happen once when the extension first gets launched. To do this the Extension class has an `initExtension` method which we will override in our own extension.
 
-1. To intercept a packet we permanently add a listener, adding these listeners should only happen once when the extension first gets launched. To do this the Extension class has an `initExtension` method which we will override in our own extension, to do so add the following method to your extension class (or controller class in case of GUI extensions).
+Packets can be intercepted in 2 directions:
+- To the hotel server: `HMessage.Direction.TOSERVER`
+- To your client: `HMessage.Direction.TOCLIENT`
 
+1. Override the `initExtension` method in your Extension class (or your Controller class for GUI extensions)
 ```java
 @Override
 protected void initExtension() {
     ...
 }
 ```
-every listener
 
 2. Create a method which has exactly one parameter `HMessage hMessage`, this method will be called when the required packet passes by:
 
@@ -525,7 +526,7 @@ private void onPacket(HMessage hMessage) {
 @Override
 protected void initExtension() {
     ...
-    intercept(HDirection.TOCLIENT, this::onPacket());
+    intercept(HMessage.Direction.TOCLIENT, this::onPacket());
     ...
 }
 ```
@@ -536,7 +537,7 @@ protected void initExtension() {
 @Override
 protected void initExtension() {
     ...
-    intercept(HDirection.TOSERVER, 100, this::onPacket());
+    intercept(HMessage.Direction.TOSERVER, 100, this::onPacket());
     ...
 }
 ```
@@ -549,13 +550,39 @@ protected void initExtension() {
 @Override
 protected void initExtension() {
     ...
-    intercept(HDirection.TOSERVER, "Chat", this::onPacket());
+    intercept(HMessage.Direction.TOSERVER, "Chat", this::onPacket());
     ...
 }
+```
+
+## Sending packets
+The same way that we can intercept packets going in both directions, we can also send packets in both directions:
+- To the hotel server: `HMessage.Direction.TOSERVER`
+- To your client: `HMessage.Direction.TOCLIENT`
+
+### Creating packets
+// TODO
+
+### Manipulating packets
+// TODO
+
+### Sending the created packet
+
+#### Sending packets to server
+```java
+sendToServer(packet);
+```
+
+#### Sending packet to client
+```java
+sendToClient(packet);
 ```
 
 # Included parsers
 // TODO
 
 # Build in listeners
+// TODO
+
+# Packaging your extension
 // TODO
