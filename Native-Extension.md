@@ -60,7 +60,7 @@ IntelliJ will generate the following project files for you
 
 3. Copy the following Maven command and paste it into the window that opened after clicking the <img src="https://user-images.githubusercontent.com/74211155/152445193-1d684b97-6e88-4eb7-b1ee-d52a58681220.png" width=26> icon and press enter to run it
 ```css
-mvn install:install-file -Dfile=G-Earth.jar -DgroupId=G-Earth -DartifactId=G-Earth -Dversion=1.5.1 -Dpackaging=jar
+mvn install:install-file -Dfile=G-Earth.jar -DgroupId=G-Earth -DartifactId=G-Earth -Dversion=1.5.2 -Dpackaging=jar
 ```
 
 <p align="center">
@@ -102,7 +102,7 @@ One of the generated files is the `pom.xml` file which should currently contain 
     <dependency>
         <groupId>G-Earth</groupId>
         <artifactId>G-Earth</artifactId>
-        <version>1.5.1</version>
+        <version>1.5.2</version>
     </dependency>
 </dependencies>
 ```
@@ -130,7 +130,7 @@ You're `pom` file should now look like this:
         <dependency>
             <groupId>G-Earth</groupId>
             <artifactId>G-Earth</artifactId>
-            <version>1.5.1</version>
+            <version>1.5.2</version>
         </dependency>
     </dependencies>
 </project>
@@ -376,7 +376,7 @@ public ExtensionForm createForm(Stage primaryStage) throws Exception {
     primaryStage.setTitle("Example Extension"); // Change window title to the name of your extension
     primaryStage.setScene(new Scene(root));
     primaryStage.getScene().getStylesheets().add(GEarthController.class.getResource("/gearth/themes/G-Earth/styling.css").toExternalForm());
-    primaryStage.getIcons().add(new Image(Main.class.getResourceAsStream("/gearth/themes/G-Earth/logoSmall.png"))); // Change this line if you want a custom icon
+    primaryStage.getIcons().add(new Image(GEarth.class.getResourceAsStream("/gearth/themes/G-Earth/logoSmall.png"))); // Change this line if you want a custom icon
 
     primaryStage.setResizable(false);
     primaryStage.sizeToScene();
@@ -386,7 +386,7 @@ public ExtensionForm createForm(Stage primaryStage) throws Exception {
 ```
 
 > Note 1: Make sure to change the name of the FXML file and the window title to match your extension <br>
-> Note 2: If you want a custom icon for your extension place a PNG version of your icon in the `main/resources` folder and replace `Main.class.getResourceAsStream("/gearth/themes/G-Earth/logoSmall.png")` by `this.getClass().getResourceAsStream("<filename>")` with the name of your PNG instead of `<filename>`
+> Note 2: If you want a custom icon for your extension place a PNG version of your icon in the `main/resources` folder and replace `GEarth.class.getResourceAsStream("/gearth/themes/G-Earth/logoSmall.png")` by `this.getClass().getResourceAsStream("<filename>")` with the name of your PNG instead of `<filename>`
 
 4. Add the following main method to your Launcher class, this main method will be used to run your extension
 
@@ -401,7 +401,7 @@ public static void main(String[] args) {
 5. In case your IDE hasn't done it for you yet make sure these imports are present at the top of your Launcher class file
 
 ```java
-import gearth.Main;
+import gearth.GEarth;
 import gearth.extensions.ExtensionForm;
 import gearth.extensions.ExtensionFormCreator;
 import gearth.ui.GEarthController;
@@ -414,7 +414,7 @@ import javafx.stage.Stage;
 
 Now your Launcher class file should look like this:
 ```java
-import gearth.Main;
+import gearth.GEarth;
 import gearth.extensions.ExtensionForm;
 import gearth.extensions.ExtensionFormCreator;
 import gearth.ui.GEarthController;
@@ -434,7 +434,7 @@ public class ExampleExtensionLauncher extends ExtensionFormCreator {
         primaryStage.setTitle("Example Extension");
         primaryStage.setScene(new Scene(root));
         primaryStage.getScene().getStylesheets().add(GEarthController.class.getResource("/gearth/themes/G-Earth/styling.css").toExternalForm());
-        primaryStage.getIcons().add(new Image(Main.class.getResourceAsStream("/gearth/themes/G-Earth/logoSmall.png")));
+        primaryStage.getIcons().add(new Image(GEarth.class.getResourceAsStream("/gearth/themes/G-Earth/logoSmall.png")));
 
         primaryStage.setResizable(false);
         primaryStage.sizeToScene();
