@@ -27,7 +27,7 @@
   </tr>
   <tr>
     <td align="center">G&#8209;Node</td>
-    <td align="center">Node.js</td>
+    <td align="center">Node.js<br>ts-node</td>
     <td align="center"><a href="https://github.com/WiredSpast">WiredSpast</a></td>
     <td align="center"><a href="https://github.com/WiredSpast/G-Node">https://github.com/WiredSpast/G-Node</a></td>
     <td align="center"><a href="">TBD</a></td>
