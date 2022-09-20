@@ -359,34 +359,27 @@ public class ExampleExtension extends ExtensionForm {
   <img src="https://user-images.githubusercontent.com/74211155/152544829-7124dd6e-4109-4077-bdb3-517fd81c5a12.png" width=333.5>
 </p>
 
-2. Make the class extend the `ExtensionFormCreator` class by adding `extends ExtensionFormCreator` behind the `public class ExampleExtensionLauncher` declaration
+2. Make the class extend the `ThemedExtensionFormCreator` class by adding `extends ThemedExtensionFormCreator` behind the `public class ExampleExtensionLauncher` declaration
 
 ```java
-public class ExampleExtensionLauncher extends ExtensionFormCreator {
+public class ExampleExtensionLauncher extends ThemedExtensionFormCreator {
 ```
 
-3. Add the following method to your Launcher class, this method will load in the `FXML` file and create the window which will be display your GUI
+3. Add the following methods to your Launcher class
 
 ```java
 @Override
-public ExtensionForm createForm(Stage primaryStage) throws Exception {
-    FXMLLoader loader = new FXMLLoader(getClass().getResource("ExampleExtension.fxml")); // Change fxml filename to correct name
-    Parent root = loader.load();
+public String getTitle() {
+    return "Example Extension";
+}
 
-    primaryStage.setTitle("Example Extension"); // Change window title to the name of your extension
-    primaryStage.setScene(new Scene(root));
-    primaryStage.getScene().getStylesheets().add(GEarthController.class.getResource("/gearth/themes/G-Earth/styling.css").toExternalForm());
-    primaryStage.getIcons().add(new Image(GEarth.class.getResourceAsStream("/gearth/themes/G-Earth/logoSmall.png"))); // Change this line if you want a custom icon
-
-    primaryStage.setResizable(false);
-    primaryStage.sizeToScene();
-
-    return loader.getController();
+@Override
+protected URL getFormResource() {
+    return getClass().getResource("ExampleExtension.fxml");
 }
 ```
 
 > Note 1: Make sure to change the name of the FXML file and the window title to match your extension <br>
-> Note 2: If you want a custom icon for your extension place a PNG version of your icon in the `main/resources` folder and replace `GEarth.class.getResourceAsStream("/gearth/themes/G-Earth/logoSmall.png")` by `this.getClass().getResourceAsStream("<filename>")` with the name of your PNG instead of `<filename>`
 
 4. Add the following main method to your Launcher class, this main method will be used to run your extension
 
@@ -398,48 +391,26 @@ public static void main(String[] args) {
 
 > Note: make sure the class given as the second parameter of the `runExtensionForm` method matches your launcher class
 
-5. In case your IDE hasn't done it for you yet make sure these imports are present at the top of your Launcher class file
+5. In case your IDE hasn't done it for you yet make sure this import is present at the top of your Launcher class file
 
 ```java
-import gearth.GEarth;
-import gearth.extensions.ExtensionForm;
-import gearth.extensions.ExtensionFormCreator;
-import gearth.ui.GEarthController;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.scene.image.Image;
-import javafx.stage.Stage;
+import gearth.extensions.ThemedExtensionFormCreator;
 ```
 
 Now your Launcher class file should look like this:
 ```java
-import gearth.GEarth;
-import gearth.extensions.ExtensionForm;
-import gearth.extensions.ExtensionFormCreator;
-import gearth.ui.GEarthController;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.scene.image.Image;
-import javafx.stage.Stage;
+import gearth.extensions.ThemedExtensionFormCreator;
 
-public class ExampleExtensionLauncher extends ExtensionFormCreator {
+public class ExampleExtensionLauncher extends ThemedExtensionFormCreator {
+
     @Override
-    public ExtensionForm createForm(Stage primaryStage) throws Exception {
+    protected String getTitle() {
+        return "Example Extension";
+    }
 
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("ExampleExtension.fxml"));
-        Parent root = loader.load();
-
-        primaryStage.setTitle("Example Extension");
-        primaryStage.setScene(new Scene(root));
-        primaryStage.getScene().getStylesheets().add(GEarthController.class.getResource("/gearth/themes/G-Earth/styling.css").toExternalForm());
-        primaryStage.getIcons().add(new Image(GEarth.class.getResourceAsStream("/gearth/themes/G-Earth/logoSmall.png")));
-
-        primaryStage.setResizable(false);
-        primaryStage.sizeToScene();
-
-        return loader.getController();
+    @Override
+    protected URL getFormResource() {
+        return getClass().getResource(ExampleExtension.fxml");
     }
 
     public static void main(String[] args) {
