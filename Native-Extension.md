@@ -60,7 +60,7 @@ IntelliJ will generate the following project files for you
 
 3. Copy the following Maven command and paste it into the window that opened after clicking the <img src="https://user-images.githubusercontent.com/74211155/152445193-1d684b97-6e88-4eb7-b1ee-d52a58681220.png" width=26> icon and press enter to run it
 ```css
-mvn install:install-file -Dfile=G-Earth.jar -DgroupId=G-Earth -DartifactId=G-Earth -Dversion=1.5.2 -Dpackaging=jar
+mvn install:install-file -Dfile=G-Earth.jar -DgroupId=G-Earth -DartifactId=G-Earth -Dversion=1.5.3 -Dpackaging=jar
 ```
 
 <p align="center">
