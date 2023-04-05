@@ -102,7 +102,7 @@ One of the generated files is the `pom.xml` file which should currently contain 
     <dependency>
         <groupId>G-Earth</groupId>
         <artifactId>G-Earth</artifactId>
-        <version>1.5.2</version>
+        <version>1.5.3</version>
     </dependency>
 </dependencies>
 ```
@@ -130,7 +130,7 @@ You're `pom` file should now look like this:
         <dependency>
             <groupId>G-Earth</groupId>
             <artifactId>G-Earth</artifactId>
-            <version>1.5.2</version>
+            <version>1.5.3</version>
         </dependency>
     </dependencies>
 </project>
