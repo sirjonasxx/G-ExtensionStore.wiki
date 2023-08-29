@@ -33,6 +33,13 @@
     <td align="center"><a href="">TBD</a></td>
   </tr>
   <tr>
+    <td align="center">G&#8209;Rust</td>
+    <td align="center">Rust</td>
+    <td align="center"><a href="https://github.com/WiredSpast">WiredSpast</a></td>
+    <td align="center"><a href="https://github.com/WiredSpast/G-Rust">https://github.com/WiredSpast/G-Rust</a></td>
+    <td align="center"><a href="">TBD</a></td>
+  </tr>
+  <tr>
     <td align="center">Geode</td>
     <td align="center">C#<br>Visual&nbsp;Basic</td>
     <td align="center"><a href="https://github.com/ArachisH">ArachisH</a><br>
