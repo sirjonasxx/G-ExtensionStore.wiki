@@ -54,5 +54,12 @@
     <td align="center"><a href="https://github.com/b7c/Xabbo.GEarth">https://github.com/b7c/Xabbo.GEarth</a></td>
     <td align="center"><a href="">TBD</a></td>
   </tr>
+  <tr>
+    <td align="center">GoEarth</td>
+    <td align="center">Go</td>
+    <td align="center"><a href="https://github.com/b7c">b7</a></td>
+    <td align="center"><a href="https://github.com/xabbo/goearth">https://github.com/xabbo/goearth</a></td>
+    <td align="center"><a href="">TBD</a></td>
+  </tr>
 </tbody>
 </table>
