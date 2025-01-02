@@ -45,20 +45,20 @@
     <td align="center"><a href="">TBD</a></td>
   </tr>
   <tr>
-    <td align="center">Geode</td>
-    <td align="center">C#<br>Visual&nbsp;Basic</td>
-    <td align="center">Flash<br>Unity<br>Nitro</td>
-    <td align="center"><a href="https://github.com/ArachisH">ArachisH</a><br>
-        <a href="https://github.com/LilithRainbows">LilithRainbows</a></td>
-    <td align="center"><a href="https://github.com/LilithRainbows/Geode">https://github.com/LilithRainbows/Geode</a></td>
-    <td align="center"><a href="">TBD</a></td>
+    <td align="center"><del>Geode</del></td>
+    <td align="center"><del>C#<br>Visual&nbsp;Basic</del></td>
+    <td align="center"><del>Flash<br>Unity<br>Nitro</del></td>
+    <td align="center"><del><a href="https://github.com/ArachisH">ArachisH</a><br>
+        <a href="https://github.com/LilithRainbows">LilithRainbows</a></del></td>
+    <td align="center"><del><a href="https://github.com/LilithRainbows/Geode">https://github.com/LilithRainbows/Geode</a></del></td>
+    <td align="center"><del><a href="">TBD</a></del></td>
   </tr>
   <tr>
     <td align="center">Xabbo</td>
     <td align="center">C#</td>
     <td align="center">Flash<br>Unity<br>Nitro</td>
     <td align="center"><a href="https://github.com/b7c">b7</a></td>
-    <td align="center"><a href="https://github.com/b7c/Xabbo.GEarth">https://github.com/b7c/Xabbo.GEarth</a></td>
+    <td align="center"><a href="https://github.com/xabbo/gearth">https://github.com/xabbo/gearth</a></td>
     <td align="center"><a href="">TBD</a></td>
   </tr>
   <tr>
